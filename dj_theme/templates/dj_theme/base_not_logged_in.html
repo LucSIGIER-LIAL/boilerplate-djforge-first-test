@@ -1,0 +1,10 @@
+{% extends "dj_theme/base.html" %}
+
+
+{% block page_body %}
+  <body>
+    {% block content %} {% endblock content %}
+
+    {% include "dj_theme/partials/cookie_consent.html" %}
+  </body>
+{% endblock page_body %}

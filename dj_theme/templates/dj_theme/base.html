@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="DJForge" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DJ Forge - Startup as a Service" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <title>{% block head_title %}DJ Forge: Unleash Yourself{% endblock head_title %}</title>
+
+    {% include "dj_favicons/favicons_block_for_head.html" %}
+
+    <link rel="stylesheet" href="{% static 'dj_theme/css/output.css' %}" />
+    {% block extra_head_entries %}{# Extra head entries go here #}{% endblock extra_head_entries %}
+  </head>
+
+  {% comment %}
+    There are some differences in how pages not requiring login are rendered over
+    ones that do. For this <body>...</body> is rendered in inherited templates.
+  {% endcomment %}
+
+  {% block page_body %}
+    <body>
+      {% block content %} {% endblock content %}
+
+      {% include "dj_theme/partials/cookie_consent.html" %}
+    </body>
+  {% endblock page_body %}
+</html>
